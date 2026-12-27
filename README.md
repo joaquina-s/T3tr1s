@@ -36,7 +36,7 @@ Cada vez que se sube un cambio, GitHub Actions (`.github/workflows/apps.yml`):
 1. arma la app de Mac en una **Mac real con chip M** (runner `macos-latest`), la firma y verifica la firma;
 2. **abre la app** y la recorre sola: menú, intro, juego, botón de pausa, perder y volver al menú;
 3. hace lo mismo con la app de Windows en una PC con Windows;
-4. guarda capturas de cada paso y un `report.json` (fps, WebGL, Winamp, canciones, errores) en *Actions > la corrida > Artifacts*;
+4. guarda capturas de cada paso y un `report.json` (fps, WebGL, Winamp, canciones, errores) en las ramas `pruebas-mac` y `pruebas-windows` (y en *Actions > la corrida > Artifacts*);
 5. si todo pasó, crea un Release con las apps;
 6. actualiza la versión online de GitHub Pages.
 

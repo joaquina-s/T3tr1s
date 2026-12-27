@@ -65,6 +65,15 @@ jobs:
         with:
           name: prueba-mac
           path: smoke-mac
+      - name: Subir capturas a la rama pruebas-mac (para verlas en GitHub)
+        if: always()
+        shell: bash
+        run: |
+          cd "smoke-mac" || exit 0
+          git init -q -b pruebas-mac
+          git add -A
+          git -c user.name="T3TR1S CI" -c user.email="ci@users.noreply.github.com" commit -q -m "Capturas de la prueba en mac (corrida ${{ github.run_number }})"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pruebas-mac
       - name: Empaquetar zip y dmg
         shell: bash
         run: |
@@ -109,6 +118,15 @@ jobs:
         with:
           name: prueba-windows
           path: smoke-win
+      - name: Subir capturas a la rama pruebas-windows (para verlas en GitHub)
+        if: always()
+        shell: bash
+        run: |
+          cd "smoke-win" || exit 0
+          git init -q -b pruebas-windows
+          git add -A
+          git -c user.name="T3TR1S CI" -c user.email="ci@users.noreply.github.com" commit -q -m "Capturas de la prueba en windows (corrida ${{ github.run_number }})"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pruebas-windows
       - name: Empaquetar zip
         shell: pwsh
         run: |
