@@ -1,7 +1,7 @@
 # Arma las apps y las prueba en máquinas reales de GitHub:
 #  - Mac con chip M (macos-latest es Apple Silicon): arma, firma ad-hoc, abre la app y saca capturas
 #  - Windows: arma, abre la app y saca capturas
-#  - la versión para jugar online, en GitHub Pages (joaquina-s.github.io/t3tr1s)
+#  - la versión para jugar online, en GitHub Pages (joaquina-s.github.io/T3tr1s)
 # Las capturas y el report.json quedan en "Artifacts" de cada corrida; las apps, en Releases.
 name: apps
 

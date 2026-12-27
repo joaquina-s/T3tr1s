@@ -4,7 +4,7 @@ Tetris 1P vs CPU con las reglas de Worldwide Combos, hecho para E.
 
 ## Jugar online
 
-**https://joaquina-s.github.io/t3tr1s/** (anda en cualquier navegador, también en Mac y celular; con teclado se juega mejor).
+**https://joaquina-s.github.io/T3tr1s/** (anda en cualquier navegador, también en Mac y celular; con teclado se juega mejor).
 
 ## Descargar
 
