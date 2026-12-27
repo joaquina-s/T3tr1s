@@ -1,0 +1,136 @@
+# Arma las apps y las prueba en máquinas reales de GitHub:
+#  - Mac con chip M (macos-14 es Apple Silicon): arma, firma ad-hoc, abre la app y saca capturas
+#  - Windows: arma, abre la app y saca capturas
+#  - la versión para jugar online, en GitHub Pages (joaquina-s.github.io/t3tr1s)
+# Las capturas y el report.json quedan en "Artifacts" de cada corrida; las apps, en Releases.
+name: apps
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/web
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar Electron
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+      - name: Armar la app (arm64)
+        working-directory: app
+        run: node pack.mjs mac
+      - name: Firmar ad-hoc y verificar la firma
+        shell: bash
+        run: |
+          cd "app/out/T3TR1S UwU-darwin-arm64"
+          codesign --force --deep --sign - "T3TR1S UwU.app"
+          codesign --verify --deep --strict --verbose=2 "T3TR1S UwU.app"
+          file "T3TR1S UwU.app/Contents/MacOS/T3TR1S UwU"
+      - name: Abrir la app en esta Mac y recorrerla (menú, intro, juego, pausa, perder, menú)
+        shell: bash
+        timeout-minutes: 6
+        env:
+          T3_SMOKE_DIR: ${{ github.workspace }}/smoke-mac
+        run: |
+          "app/out/T3TR1S UwU-darwin-arm64/T3TR1S UwU.app/Contents/MacOS/T3TR1S UwU"
+      - name: Guardar capturas de la prueba
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prueba-mac
+          path: smoke-mac
+      - name: Empaquetar zip y dmg
+        shell: bash
+        run: |
+          cd "app/out/T3TR1S UwU-darwin-arm64"
+          ditto -c -k --sequesterRsrc --keepParent "T3TR1S UwU.app" "$GITHUB_WORKSPACE/T3TR1S-UwU-Mac.zip"
+          mkdir dmg
+          cp -R "T3TR1S UwU.app" dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname "T3TR1S UwU" -srcfolder dmg -ov -format UDZO "$GITHUB_WORKSPACE/T3TR1S-UwU-Mac.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-mac
+          path: |
+            T3TR1S-UwU-Mac.zip
+            T3TR1S-UwU-Mac.dmg
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar Electron
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+      - name: Armar la app (x64)
+        working-directory: app
+        run: node pack.mjs win
+      - name: Abrir la app en Windows y recorrerla
+        shell: pwsh
+        timeout-minutes: 6
+        env:
+          T3_SMOKE_DIR: ${{ github.workspace }}\smoke-win
+        run: |
+          $p = Start-Process -FilePath "app\out\T3TR1S UwU-win32-x64\T3TR1S UwU.exe" -Wait -PassThru
+          Get-Content "$env:T3_SMOKE_DIR\report.json"
+          exit $p.ExitCode
+      - name: Guardar capturas de la prueba
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prueba-windows
+          path: smoke-win
+      - name: Empaquetar zip
+        shell: pwsh
+        run: |
+          Rename-Item "app\out\T3TR1S UwU-win32-x64" "T3TR1S UwU"
+          Compress-Archive -Path "app\out\T3TR1S UwU" -DestinationPath "T3TR1S-UwU-Windows.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-windows
+          path: T3TR1S-UwU-Windows.zip
+
+  release:
+    needs: [mac, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - name: Crear release con las apps
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" \
+            dl/app-mac/T3TR1S-UwU-Mac.dmg dl/app-mac/T3TR1S-UwU-Mac.zip dl/app-windows/T3TR1S-UwU-Windows.zip \
+            --repo "${{ github.repository }}" --title "T3TR1S UwU v1.0.${{ github.run_number }}" \
+            --notes "Mac (chip M) y Windows. Probadas automáticamente en esta corrida: ver capturas en Actions."

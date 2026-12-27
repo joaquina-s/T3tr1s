@@ -1,0 +1,19 @@
+{
+  "name": "t3tr1s-uwu",
+  "productName": "T3TR1S UwU",
+  "version": "1.0.0",
+  "description": "T3TR1S UwU, para E",
+  "author": "Joaquina Salgado",
+  "main": "main.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "pack:mac": "node pack.mjs mac",
+    "pack:win": "node pack.mjs win"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.8.2"
+  }
+}
