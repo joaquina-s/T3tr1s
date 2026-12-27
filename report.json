@@ -1,0 +1,32 @@
+{
+  "platform": "win32",
+  "arch": "x64",
+  "electron": "45.8.2",
+  "chrome": "156.0.8078.159",
+  "errors": [],
+  "checks": {
+    "url": "http://127.0.0.1:47913/index.html",
+    "fontAveria": true,
+    "webgl": true,
+    "winamp": true,
+    "track": "Dream",
+    "files": [
+      "dream.mp3 206",
+      "song.mp3 206",
+      "self-portrait.mp3 206",
+      "andromeda-smile.mp3 206",
+      "eb-lost.mp4 206",
+      "eb-dots.mp4 206",
+      "bloom-alpha.webm 206",
+      "sky.webp 206"
+    ],
+    "fpsMenu": 64.6,
+    "waterQualityMenu": 1,
+    "stateGame": "play",
+    "fpsGame": 64.4,
+    "pauseOpens": true,
+    "resultShown": true,
+    "backToMenu": "menu"
+  },
+  "ok": true
+}
