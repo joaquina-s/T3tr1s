@@ -33,7 +33,7 @@ Si aparece "Windows protegió su PC": **Más información > Ejecutar de todas fo
 
 Cada vez que se sube un cambio, GitHub Actions (`.github/workflows/apps.yml`):
 
-1. arma la app de Mac en una **Mac real con chip M** (runner `macos-14`), la firma y verifica la firma;
+1. arma la app de Mac en una **Mac real con chip M** (runner `macos-latest`), la firma y verifica la firma;
 2. **abre la app** y la recorre sola: menú, intro, juego, botón de pausa, perder y volver al menú;
 3. hace lo mismo con la app de Windows en una PC con Windows;
 4. guarda capturas de cada paso y un `report.json` (fps, WebGL, Winamp, canciones, errores) en *Actions > la corrida > Artifacts*;

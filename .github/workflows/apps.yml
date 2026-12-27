@@ -1,5 +1,5 @@
 # Arma las apps y las prueba en máquinas reales de GitHub:
-#  - Mac con chip M (macos-14 es Apple Silicon): arma, firma ad-hoc, abre la app y saca capturas
+#  - Mac con chip M (macos-latest es Apple Silicon): arma, firma ad-hoc, abre la app y saca capturas
 #  - Windows: arma, abre la app y saca capturas
 #  - la versión para jugar online, en GitHub Pages (joaquina-s.github.io/t3tr1s)
 # Las capturas y el report.json quedan en "Artifacts" de cada corrida; las apps, en Releases.
@@ -33,7 +33,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
   mac:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
